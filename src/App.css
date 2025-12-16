@@ -15,6 +15,15 @@ body {
   color: white;
 }
 
+.scene {
+  position: relative;
+}
+
+.scene canvas {
+  position: absolute;
+  inset: 0;
+}
+
 /* .intro {
   background: #0f172a;
   color: white;

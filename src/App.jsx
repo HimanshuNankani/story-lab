@@ -1,11 +1,14 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import "./App.css";
+import Scene3D from "./components/Scene3D";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Story() {
+  const progress = useRef(0);
+
   useLayoutEffect(() => {
     gsap.from(".intro h1", {
       opacity: 0,
@@ -13,6 +16,7 @@ export default function Story() {
       duration: 1.2,
       ease: "power3.out",
     });
+
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: ".scene",
@@ -23,25 +27,30 @@ export default function Story() {
       },
     });
 
-    tl.fromTo(
-      ".scene-text",
-      { opacity: 0, y: 120, scale: 0.85 },
-      { opacity: 1, y: 0, scale: 1, ease: "power3.out", duration: 1 }
-    )
-      .to(".scene-text", {
-        scale: 1.15,
-        ease: "power2.inOut",
-        duration: 1,
-      })
-      .to(".scene-text", {
-        opacity: 0,
-        y: -120,
-        ease: "power3.in",
-        duration: 1,
-      });
+    // tl.fromTo(
+    //   ".scene-text",
+    //   { opacity: 0, y: 120, scale: 0.85 },
+    //   { opacity: 1, y: 0, scale: 1, ease: "power3.out", duration: 1 }
+    // )
+    //   .to(".scene-text", {
+    //     scale: 1.15,
+    //     ease: "power2.inOut",
+    //     duration: 1,
+    //   })
+    //   .to(".scene-text", {
+    //     opacity: 0,
+    //     y: -120,
+    //     ease: "power3.in",
+    //     duration: 1,
+    //   });
+    tl.to(progress, {
+      current: 1,
+      ease: "none",
+    });
 
     return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill());
+      // ScrollTrigger.getAll().forEach((t) => t.kill());
+      tl.scrollTrigger?.kill();
       tl.kill();
     };
   }, []);
@@ -53,6 +62,7 @@ export default function Story() {
       </section>
 
       <section className="section scene">
+        <Scene3D progress={progress} />
         <h1 className="scene-text">A WORLD FORMS</h1>
       </section>
 
