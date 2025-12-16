@@ -1,44 +1,36 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 
 body {
+  margin: 0;
   font-family: system-ui, sans-serif;
-  background: #0f0f0f;
-  color: white;
-  overflow-x: hidden;
+  background: black;
 }
 
-.panel {
+.section {
   height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(2rem, 6vw, 4rem);
-}
-
-main {
-  width: 100%;
-}
-
-section {
-  position: relative;
+  font-size: 4rem;
+  background: black;
+  color: white;
 }
 
 /* .intro {
-  background: #1a1a1a;
+  background: #0f172a;
+  color: white;
 }
 
-.layout {
-  background: #2a2a2a;
+.scene {
+  background: black;
+  color: white;
+}
+
+.reveal {
+  background: #1f2937;
+  color: white;
 }
 
 .motion {
-  background: #3a3a3a;
-}
-
-.future {
-  background: #4a4a4a;
+  background: #020617;
+  color: white;
 } */

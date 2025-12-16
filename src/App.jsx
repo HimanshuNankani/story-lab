@@ -1,60 +1,68 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import "./App.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function App() {
-  useEffect(() => {
-    // Intro – load animation
+export default function Story() {
+  useLayoutEffect(() => {
     gsap.from(".intro h1", {
       opacity: 0,
       y: 80,
-      duration: 2.5,
+      duration: 1.2,
       ease: "power3.out",
     });
-
-    // Layout – scroll animation
-    gsap.fromTo(
-      ".layout h1",
-      {
-        opacity: 0,
-        y: 300,
-        scale: 0.6,
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".scene",
+        start: "top top",
+        end: "+=200%",
+        scrub: true,
+        pin: true,
       },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        scrollTrigger: {
-          trigger: ".layout",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-          // markers: true,
-        },
-      }
-    );
+    });
+
+    tl.fromTo(
+      ".scene-text",
+      { opacity: 0, y: 120, scale: 0.85 },
+      { opacity: 1, y: 0, scale: 1, ease: "power3.out", duration: 1 }
+    )
+      .to(".scene-text", {
+        scale: 1.15,
+        ease: "power2.inOut",
+        duration: 1,
+      })
+      .to(".scene-text", {
+        opacity: 0,
+        y: -120,
+        ease: "power3.in",
+        duration: 1,
+      });
+
+    return () => {
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+      tl.kill();
+    };
   }, []);
 
   return (
-    <main>
-      <section className="panel intro">
-        <h1>A webpage begins as text.</h1>
+    <>
+      <section className="section intro">
+        <h1>THE BEGINNING</h1>
       </section>
 
-      <section className="panel layout">
-        <h1>Then structure appears.</h1>
+      <section className="section scene">
+        <h1 className="scene-text">A WORLD FORMS</h1>
       </section>
 
-      <section className="panel motion">
-        <h1>Motion brings it to life.</h1>
+      <section className="section reveal">
+        <h1>THE REVEAL</h1>
       </section>
 
-      <section className="panel future">
-        <h1>The future is immersive.</h1>
+      <section className="section motion">
+        <h1>THE JOURNEY CONTINUES</h1>
       </section>
-    </main>
+    </>
   );
 }
